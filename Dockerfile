@@ -4,8 +4,11 @@ ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-COPY main.py .
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
 
 EXPOSE 8000
 
-CMD ["python", "main.py"]
+CMD ["python", "app.py"]
