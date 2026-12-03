@@ -13,12 +13,11 @@ jobs:
       - name: Checkout del código
         uses: actions/checkout@v7
 
-      - name: Configurar Docker Buildx
-        uses: docker/setup-buildx-action@v4
+      - name: Docker Login
+        run: echo "${{ secrets.DOCKERHUB_PAT }}" | docker login -u isaax33 --password-stdin
 
-      - name: Construir la imagen
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          push: false
-          tags: curso-containers-ib:${{ github.sha }}
+      - name: Build Docker image
+        run: docker build -t isaax33/curso-containers-ib:${{ github.run_id }} .
+
+      - name: Push Docker image
+        run: docker push isaax33/curso-containers-ib:${{ github.run_id }}
